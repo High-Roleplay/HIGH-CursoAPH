@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0910">
+<title>Curso Básico de APH | HIGH</title>
+<style>
+:root{--bg:#0b0a0e;--panel:#17131d;--panel2:#21152c;--purple:#9b35f4;--violet:#c45cff;--line:#63258e;--white:#f8f5fb;--muted:#c3b9cc;--green:#52d6a5;--red:#ff6c83}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--white);font:14px/1.55 Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{height:66px;border-bottom:1px solid #ffffff12;background:#0d0b12;position:sticky;top:0;z-index:30}
+.top-inner{max-width:1280px;margin:auto;height:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-logo{width:64px;height:42px;object-fit:contain;display:block;filter:drop-shadow(0 0 9px #a43cff55)}
+.brand-caption{display:block;color:#c9a9e4;font-size:9px;letter-spacing:.16em;font-weight:800;border-left:1px solid #70418c;padding-left:13px}
+
+.top-actions{display:flex;gap:20px;color:#bcb3c5;font-size:12px}.top-actions a:hover{color:#fff}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:42px;padding:30px 24px 70px}
+main{max-width:780px;width:100%;margin:0 auto}
+.toc{position:sticky;top:92px;align-self:start;border-left:1px solid #ffffff18;padding-left:16px;color:#a89caf;font-size:11px;max-height:calc(100vh - 120px);overflow:auto}
+.toc strong{display:block;color:#eee;margin-bottom:13px;font-size:12px}.toc a{display:block;padding:5px 0}.toc a:hover{color:#d18aff}
+.hero-title{font-size:29px;line-height:1.2;margin:0 0 7px;font-weight:850;letter-spacing:-.02em}
+.course-kicker{font-size:11px;letter-spacing:.08em;color:#e0d5e9;margin:0 0 20px}
+.intro-banner{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-bottom:17px}
+.org-line{font-size:11px;margin:0 0 17px;color:#f0eaf5}
+.course-meta{border-left:3px solid #765b83;padding:8px 14px;margin:0 0 27px;color:#aaa0b0;font-size:12px}
+.course-meta p{margin:0 0 3px}
+.objective h2,.intro-section h2{font-size:23px;margin:0 0 12px}
+.objective p,.intro-section p{font-size:13px;line-height:1.6}
+.objective blockquote{border-left:3px solid #765b83;padding:9px 14px;margin:18px 0 26px;color:#aaa0b0;font-size:12px;line-height:1.6}
+.section-divider{border:0;border-top:1px solid #ffffff22;margin:25px 0 30px}
+.intro-section{margin-bottom:26px}
+.module-title{margin:24px 0 14px;font-size:23px}
+.banner{display:block;width:100%;aspect-ratio:16/5.8;object-fit:cover;border:1px solid #a33af0;border-radius:9px;box-shadow:0 0 18px #a43cff22;margin-bottom:13px}
+.intro{font-size:12px;color:#ded7e5;margin:0 0 15px}
+.subhead{font-size:12px;color:#d4b6ed;text-transform:uppercase;letter-spacing:.16em;font-weight:800;margin:26px 0 5px}
+h2{font-size:23px;margin:0 0 6px;line-height:1.2}
+.section-desc{color:#bcb2c7;font-size:12px;margin:0 0 18px}
+.progress-row{display:flex;align-items:center;gap:12px;margin:12px 0 18px;color:#a99fb3;font-size:11px}
+.progress{height:5px;flex:1;border-radius:99px;background:#302638;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8d2ce9,#d36bff);transition:width .3s}
+.lesson-card{height:112px;display:grid;grid-template-columns:76px minmax(0,1fr) 235px;align-items:stretch;overflow:hidden;margin:9px 0;border:1px solid #65238f;border-radius:14px;background:linear-gradient(100deg,#21132e,#15101c 58%,#241331);box-shadow:inset 0 0 18px #9a32d60b;transition:transform .2s,border-color .2s,box-shadow .2s}
+.lesson-card:hover{transform:translateY(-2px);border-color:#b34cff;box-shadow:0 8px 25px #0006,0 0 18px #9a32d622}
+.icon-cell{display:grid;place-items:center;border-right:1px solid #73309b55;padding:12px}
+.lesson-icon{width:54px;height:54px;border-radius:12px;border:2px solid #bd4fff;background:linear-gradient(145deg,#29133d,#100b17);display:grid;place-items:center;color:#f8eaff;font-size:27px;box-shadow:0 0 16px #b03cff55,inset 0 0 14px #a43bff22}
+.lesson-copy{padding:12px 15px;align-self:center;min-width:0}
+.lesson-copy h3{font-size:16px;margin:0 0 5px;line-height:1.2}
+.lesson-copy ul{padding:0;margin:0;list-style:none;color:#e1d9e8;font-size:11px;line-height:1.5}
+.lesson-copy li:before{content:"–";color:#c36aff;margin-right:7px}
+.lesson-photo{height:100%;position:relative;overflow:hidden;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);margin-left:-18px}
+.lesson-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(1.12) contrast(1.04)}
+.lesson-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2a1437aa,transparent 40%),linear-gradient(0deg,#10081844,transparent)}
+.callout{border:1px solid #8c40b5;background:#1d1427;border-radius:10px;padding:13px 15px;margin:16px 0;color:#d9cce5;font-size:12px}
+.rule-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rule{border:1px solid #542477;background:#17121d;border-radius:11px;padding:13px 14px}
+.rule.prohibited{border-color:#a83248;background:linear-gradient(135deg,#29131b,#171018 78%);box-shadow:inset 3px 0 0 #f0445e}
+.rule.prohibited b{color:#ff8b9b}
+.rule.prohibited b:before{content:"PROIBIDO · ";font-size:9px;letter-spacing:.1em;color:#ff637b;font-weight:900}
+.rule.prohibited p{color:#e2cbd0}
+.rule b{display:block;font-size:13px;margin-bottom:4px;color:#fff}.rule p{margin:0;color:#c3b8ce;font-size:11px;line-height:1.5}
+.rule:not(.prohibited) b:before{content:"ORIENTAÇÃO · ";font-size:9px;letter-spacing:.1em;color:#c58bfa;font-weight:900}
+.quiz-box{border:1px solid #7029a0;border-radius:14px;background:linear-gradient(145deg,#1c1326,#100d15);padding:18px;margin-top:14px}
+.field{display:grid;gap:5px;margin:9px 0 14px}.field label{font-size:11px;color:#c9bed2}.field input{background:#0c0910;color:#fff;border:1px solid #593075;border-radius:8px;padding:10px 12px;outline:none}.field input:focus{border-color:#c45cff}
+.question{padding:14px 0;border-bottom:1px solid #ffffff12}.question:last-of-type{border:0}.question h3{font-size:13px;margin:0 0 9px}
+.options{display:grid;gap:6px}.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #ffffff16;border-radius:8px;padding:8px 10px;color:#d9d1e0;font-size:11px;cursor:pointer;background:#ffffff04}.option:hover{border-color:#9d43ce}.option input{accent-color:#b34cff;margin-top:2px}
+.button{border:0;border-radius:8px;padding:11px 16px;background:linear-gradient(90deg,#8c2ce9,#c052f5);color:white;font-weight:800;cursor:pointer;margin:10px 8px 0 0}.button.alt{background:#281a35;border:1px solid #6c348b}
+.result{display:none;padding:15px;margin-top:14px;border-radius:10px;background:#1b1424;border:1px solid #75439a}.result.pass{border-color:#3eae83}.result.fail{border-color:#bb4a60}.result h3{margin:0 0 5px}
+.attempts{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #75439a;background:#1a1122;border-radius:9px;padding:10px 12px;margin:0 0 12px;font-size:11px;color:#d8c7e4}
+.attempt-dots{display:flex;gap:6px}.attempt-dot{width:9px;height:9px;border-radius:50%;background:#a64bea;box-shadow:0 0 8px #a64bea88}.attempt-dot.used{background:#5b4c61;box-shadow:none}
+.quiz-locked{opacity:.48;pointer-events:none;filter:grayscale(.35)}
+.certificate{margin-top:14px;padding:18px;border:1px solid #75439a;border-radius:12px;background:linear-gradient(145deg,#1b1325,#0e0b13)}
+.certificate canvas{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #ffffff18;background:#100b17}
+.fine{color:#a99fb3;font-size:10px}
+footer{border-top:1px solid #ffffff14;padding:24px;text-align:center;color:#92889d;font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}.lesson-card{grid-template-columns:64px minmax(0,1fr) 190px}.lesson-copy h3{font-size:14px}.lesson-copy ul{font-size:10px}}
+@media(max-width:600px){.top-inner{padding:0 15px}.brand-logo{width:54px;height:36px}.brand-caption{font-size:8px}.top-actions{display:none}.layout{padding:22px 13px 45px}.hero-title{font-size:23px}.banner{aspect-ratio:16/8}.lesson-card{height:auto;min-height:116px;grid-template-columns:54px minmax(0,1fr) 105px}.lesson-icon{width:40px;height:40px;font-size:21px}.icon-cell{padding:6px}.lesson-copy{padding:9px}.lesson-copy h3{font-size:12px}.lesson-copy ul{font-size:9px}.lesson-photo{clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);margin-left:-10px}.rule-list{grid-template-columns:1fr}}
+@media print{.topbar,.toc,.button{display:none!important}body{background:white;color:#111}.layout{display:block}.lesson-card,.rule,.quiz-box,.callout{break-inside:avoid;background:#fff;color:#111}.lesson-copy ul,.rule p{color:#222}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+ <a class="brand" href="#inicio" aria-label="HIGH - Academia de Treinamentos"><img class="brand-logo" src="assets/logo-high-branca.png" alt="Logo HIGH"><span class="brand-caption">ACADEMIA DE TREINAMENTOS</span></a>
+ <nav class="top-actions"><a href="#conteudo">CONTEÚDO</a><a href="#regras">REGRAS APH</a><a href="#avaliacao">AVALIAÇÃO</a></nav>
+</div></header>
+<div class="layout">
+<main id="inicio">
+ <h1 class="hero-title">CURSO BÁSICO DE APH</h1>
+ <p class="course-kicker">POLÍCIA HIGH | SECRETARIA DE SEGURANÇA</p>
+ <img class="intro-banner" src="assets/intro-aph.jpg" alt="Equipe policial e paramédica prestando atendimento inicial em uma ocorrência">
+ <p class="org-line"><strong>SECRETARIA DE SEGURANÇA | HOSPITAL HIGH</strong></p>
+ <div class="course-meta"><p>Treinamento obrigatório para policiais da HIGH.</p><p><strong>Duração estimada:</strong> 10 a 15 minutos · <strong>Conteúdo:</strong> primeiros socorros e regras de utilização da APH.</p></div>
+ <section class="objective">
+  <h2>Objetivo do curso</h2>
+  <p>Preparar o policial para reconhecer situações de emergência, compreender os cuidados iniciais e utilizar a APH de maneira responsável, respeitando as regras da HIGH.</p>
+  <blockquote><strong>Importante:</strong> o policial não substitui o paramédico. A APH policial é um recurso excepcional e deve ser utilizada somente nas situações permitidas pelas regras da cidade. Este material é educativo e voltado ao roleplay; não representa certificação médica real.</blockquote>
+ </section>
+ <hr class="section-divider">
+ <section class="intro-section">
+  <h2>01. Introdução ao APH</h2>
+  <p>APH significa <strong>Atendimento Pré-Hospitalar</strong>. É o conjunto de cuidados iniciais prestados a uma pessoa que sofreu um ferimento ou apresenta uma emergência antes de receber atendimento hospitalar.</p>
+  <p>Na HIGH, o policial deve priorizar o atendimento médico sempre que houver equipe disponível. Sua função é prestar auxílio inicial e utilizar a APH somente quando as regras permitirem.</p>
+ </section>
+ <h2 class="module-title" id="conteudo">02. Primeiros socorros básicos</h2>
+ <img class="banner" src="assets/banner-aph.png" alt="Arte da Academia de Treinamentos HIGH para o módulo de primeiros socorros básicos">
+ <p class="intro">Conheça os cuidados iniciais. Não realize procedimentos para os quais não recebeu treinamento.</p>
+ <div class="subhead">MÓDULO 02 · PRIMEIROS SOCORROS</div>
+ <div class="progress-row"><span>Progresso de leitura</span><div class="progress"><span id="bar"></span></div><b id="count">0/6</b></div>
+
+ <article class="lesson-card" data-topic="1"><div class="icon-cell"><div class="lesson-icon">⬡</div></div><div class="lesson-copy"><h3>1. Segurança da cena</h3><ul><li>Verifique se o ambiente está seguro antes de se aproximar.</li><li>Em confrontos ou acidentes, não se torne uma segunda vítima.</li><li>Isole a área e solicite apoio quando necessário.</li></ul></div><div class="lesson-photo"><img src="assets/01-seguranca.jpg" alt="Policial isolando uma ocorrência"></div></article>
+ <article class="lesson-card" data-topic="2"><div class="icon-cell"><div class="lesson-icon">∿</div></div><div class="lesson-copy"><h3>2. Avaliação da vítima</h3><ul><li>Verifique se a pessoa responde e se está consciente.</li><li>Observe se respira normalmente.</li><li>Identifique ferimentos aparentes e acione o serviço de emergência.</li></ul></div><div class="lesson-photo"><img src="assets/02-avaliacao.jpg" alt="Profissional avaliando uma vítima"></div></article>
+ <article class="lesson-card" data-topic="3"><div class="icon-cell"><div class="lesson-icon">♢</div></div><div class="lesson-copy"><h3>3. Hemorragias e ferimentos</h3><ul><li>Identifique a presença de sangramentos.</li><li>Em uma situação real, aplique pressão direta com material limpo quando apropriado.</li><li>Não retire objetos encravados.</li><li>Solicite atendimento médico.</li></ul></div><div class="lesson-photo"><img src="assets/03-hemorragias.jpg" alt="Atendimento de ferimento"></div></article>
+ <article class="lesson-card" data-topic="4"><div class="icon-cell"><div class="lesson-icon">♡</div></div><div class="lesson-copy"><h3>4. Parada cardiorrespiratória</h3><ul><li>Verifique se a vítima não responde e não respira normalmente.</li><li>Acione emergência e peça um DEA, se disponível.</li><li>Inicie RCP somente se treinado ou orientado pelo atendente.</li></ul></div><div class="lesson-photo"><img src="assets/04-rcp.jpg" alt="Treinamento de reanimação cardiopulmonar"></div></article>
+ <article class="lesson-card" data-topic="5"><div class="icon-cell"><div class="lesson-icon">✚</div></div><div class="lesson-copy"><h3>5. Fraturas e traumas</h3><ul><li>Evite movimentar a vítima desnecessariamente.</li><li>Não tente colocar ossos ou articulações no lugar.</li><li>Mantenha a região na posição encontrada e aguarde ajuda.</li></ul></div><div class="lesson-photo"><img src="assets/05-fraturas.jpg" alt="Atendimento a trauma"></div></article>
+ <article class="lesson-card" data-topic="6"><div class="icon-cell"><div class="lesson-icon">✧</div></div><div class="lesson-copy"><h3>6. Convulsões e queimaduras</h3><ul><li>Na convulsão, afaste objetos perigosos e proteja a cabeça.</li><li>Não segure a pessoa à força nem coloque nada na boca.</li><li>Em queimaduras, resfrie com água corrente fresca; não use gelo ou receitas caseiras.</li></ul></div><div class="lesson-photo"><img src="assets/06-convulsao.jpg" alt="Equipe prestando atendimento de emergência"></div></article>
+
+ <div class="callout"><b>Importante:</b> este material é educativo e voltado ao roleplay. Não representa certificação médica real nem substitui treinamento profissional. Em emergências reais no Brasil, acione o SAMU (192) ou o Corpo de Bombeiros (193), conforme a situação.</div>
+
+ <div class="subhead" id="regras">MÓDULO 02 · REGULAMENTO HIGH</div><h2>Regras de utilização da APH</h2><p class="section-desc">A APH é um recurso de emergência, não um benefício particular.</p>
+ <div class="rule-list">
+  <div class="rule prohibited"><b>1. Médico em serviço</b><p>É proibido utilizar a APH quando houver médico disponível e em serviço na cidade.</p></div>
+  <div class="rule prohibited"><b>2. Brincadeiras</b><p>É proibido utilizar a APH para brincadeiras ou situações sem necessidade real, como rolas.</p></div>
+  <div class="rule prohibited"><b>3. Civil morto em via pública</b><p>É proibido utilizar a APH para reviver civis encontrados mortos na rua. Deve-se realizar um chamado e aguardar a chegada de um médico.</p></div>
+  <div class="rule prohibited"><b>4. Venda de serviços</b><p>É proibido cobrar ou vender o uso da APH para obter benefícios ou ganhos financeiros próprios.</p></div>
+  <div class="rule prohibited"><b>5. Retorno à ação</b><p>É proibido utilizar a APH para reviver pessoas e permitir que retornem à mesma ação. Após o atendimento, o indivíduo deverá deixar o local e esquecer os acontecimentos anteriores, respeitando as regras de RP.</p></div>
+  <div class="rule prohibited"><b>6. Uso pessoal</b><p>É proibido utilizar a APH para resolver situações particulares ou obter vantagens pessoais.</p></div>
+  <div class="rule"><b>7. Acionamento do Hospital</b><p>Quando necessário, realize o chamado ao Hospital e informe a situação e a localização para solicitar atendimento.</p></div>
+ </div>
+ <div class="callout"><b>ATENÇÃO:</b> o descumprimento dessas regras poderá resultar em advertências e outras medidas administrativas, conforme a gravidade da infração.</div>
+
+ <div class="subhead" id="avaliacao">MÓDULO 03 · TESTE DE CONHECIMENTO</div><h2>Avaliação final</h2><p class="section-desc">Responda às 10 questões. A pontuação mínima sugerida para aprovação é de 80%.</p>
+ <div class="quiz-box">
+  <div class="field"><label for="policial">Nome / identificação do policial</label><input id="policial" placeholder="Digite seu nome ou identificação"></div>
+  <div class="field"><label for="org">Organização</label><input id="org" placeholder="Ex.: Polícia Militar, BOPE, Polícia Civil"></div>
+  <div class="attempts"><span id="attempt-label">Tentativas disponíveis</span><span class="attempt-dots" id="attempt-dots"><i class="attempt-dot"></i><i class="attempt-dot"></i><i class="attempt-dot"></i></span></div>
+  <form id="quiz"><div id="questions"></div><button class="button" id="submit-quiz" type="submit">FINALIZAR AVALIAÇÃO →</button><button class="button alt" type="reset">LIMPAR RESPOSTAS</button></form>
+  <div class="result" id="result" aria-live="polite"></div>
+  <section class="certificate" id="certificate" hidden>
+   <div class="subhead">ETAPA CONCLUÍDA · HIGH</div><h3>Certificado de aprovação</h3>
+   <p class="section-desc">Parabéns! Você acertou todas as questões. Gere a imagem abaixo e envie ao médico responsável para validação.</p>
+   <canvas id="certificate-canvas" width="1400" height="900"></canvas>
+   <button class="button" type="button" id="save-certificate">SALVAR RESULTADO EM IMAGEM ↓</button>
+  </section>
+ </div>
+ <p class="fine">A aprovação exibida nesta página é apenas um resultado local. A liberação oficial da APH deve ser validada pela equipe responsável do Hospital HIGH.</p>
+</main>
+<aside class="toc"><strong>NESTA PÁGINA</strong><a href="#inicio">Visão geral</a><a href="#inicio">Visão geral do curso</a><a href="#conteudo">02. Primeiros socorros básicos</a><a href="#regras">03. Regras de utilização</a><a href="#avaliacao">04. Avaliação final</a></aside>
+</div>
+<footer>HIGH · ACADEMIA DE TREINAMENTOS<br>SECRETARIA DE SEGURANÇA · HOSPITAL HIGH</footer>
+<script>
+const questions=[
+["Ao chegar a uma ocorrência, qual deve ser a primeira preocupação?",["Começar o atendimento imediatamente","Verificar se o ambiente está seguro","Mover a vítima de local"],1],
+["Em um acidente com risco ativo, o policial deve:",["Evitar se tornar outra vítima, isolar e pedir apoio","Entrar rapidamente sem avaliar riscos","Ignorar o perigo"],0],
+["Como avaliar inicialmente a vítima?",["Dar água para testar consciência","Sacudir a pessoa","Verificar resposta, observar a respiração e acionar ajuda"],2],
+["Em caso de sangramento externo, qual cuidado inicial é indicado?",["Retirar objetos presos","Fazer pressão direta com material limpo, quando apropriado","Aplicar produto químico"],1],
+["Se houver suspeita de fratura, o policial deve:",["Tentar colocar o osso no lugar","Pedir que a vítima caminhe","Evitar movimentar e aguardar atendimento"],2],
+["Durante uma convulsão, é correto:",["Afastar objetos perigosos e proteger a cabeça","Segurar braços e pernas com força","Colocar algo na boca"],0],
+["Em uma queimadura, deve-se evitar:",["Resfriar com água corrente fresca","Aplicar gelo ou receitas caseiras","Buscar atendimento"],1],
+["Quando há médico disponível e em serviço, o policial deve:",["Utilizar a APH mesmo assim","Priorizar o atendimento médico","Cobrar pelo atendimento"],1],
+["É permitido reviver alguém com APH para que retorne à mesma ação?",["Sim, se a pessoa pedir","Sim, se a ação continuar","Não. Deve deixar o local e respeitar as regras de RP"],2],
+["Qual uso da APH é proibido?",["Solicitar atendimento médico","Usar para benefício pessoal ou vender o serviço","Isolar uma área de risco"],1]
+];
+const root=document.getElementById('questions');
+questions.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<h3>${i+1}. ${q[0]}</h3><div class="options">${q[1].map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span>${a}</span></label>`).join('')}</div>`;root.appendChild(d)});
+const MAX_ATTEMPTS=3;
+const ATTEMPT_KEY='high_aph_attempts_v1';
+let attemptsUsed=Math.min(MAX_ATTEMPTS,Math.max(0,Number(localStorage.getItem(ATTEMPT_KEY)||0)));
+const resultBox=document.getElementById('result');
+const quizForm=document.getElementById('quiz');
+const certificate=document.getElementById('certificate');
+function refreshAttempts(){
+ const remaining=MAX_ATTEMPTS-attemptsUsed;
+ document.getElementById('attempt-label').textContent=`Tentativas disponíveis: ${remaining} de ${MAX_ATTEMPTS}`;
+ document.querySelectorAll('.attempt-dot').forEach((dot,i)=>dot.classList.toggle('used',i>=remaining));
+ if(remaining===0){quizForm.classList.add('quiz-locked');document.getElementById('attempt-label').textContent='Limite de tentativas atingido';document.getElementById('submit-quiz').disabled=true}
+}
+function safe(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeCertificate(name,org,score){
+ const c=document.getElementById('certificate-canvas'),ctx=c.getContext('2d');
+ const g=ctx.createLinearGradient(0,0,1400,900);g.addColorStop(0,'#100a18');g.addColorStop(.55,'#21112f');g.addColorStop(1,'#0d0a12');ctx.fillStyle=g;ctx.fillRect(0,0,1400,900);
+ ctx.strokeStyle='#a943e9';ctx.lineWidth=5;ctx.strokeRect(32,32,1336,836);ctx.strokeStyle='#6d3292';ctx.lineWidth=2;ctx.strokeRect(48,48,1304,804);
+ // Decorative corner lines
+ ctx.strokeStyle='#c15cff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(70,180);ctx.lineTo(70,80);ctx.lineTo(170,80);ctx.moveTo(1230,820);ctx.lineTo(1330,820);ctx.lineTo(1330,720);ctx.stroke();
+ const logoImg=new Image();logoImg.onload=()=>{const maxW=340,maxH=160,scale=Math.min(maxW/logoImg.width,maxH/logoImg.height);const w=logoImg.width*scale,h=logoImg.height*scale;ctx.drawImage(logoImg,(1400-w)/2,82,w,h);drawText()};logoImg.onerror=drawText;logoImg.src='assets/logo-high-branca.png';
+ function drawText(){
+  ctx.textAlign='center';ctx.fillStyle='#c994f1';ctx.font='800 25px Arial';ctx.fillText('ACADEMIA DE TREINAMENTOS · HOSPITAL HIGH',700,285);
+  ctx.fillStyle='#ffffff';ctx.font='900 62px Arial';ctx.fillText('APROVADO',700,390);
+  ctx.fillStyle='#d6b4f1';ctx.font='500 27px Arial';ctx.fillText('CURSO BÁSICO DE APH',700,445);
+  ctx.strokeStyle='#8c3fbd';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(250,485);ctx.lineTo(1150,485);ctx.stroke();
+  ctx.fillStyle='#ffffff';ctx.font='700 34px Arial';ctx.fillText(name,700,565);
+  ctx.fillStyle='#cfc1da';ctx.font='22px Arial';ctx.fillText('Policial aprovado na avaliação de conhecimento',700,615);
+  ctx.fillStyle='#e8d7f5';ctx.font='bold 23px Arial';ctx.fillText('Pontuação: '+score+'/10 · '+(score*10)+'%',700,680);
+  ctx.fillStyle='#bba8c9';ctx.font='20px Arial';ctx.fillText('Organização: '+org,700,730);
+  ctx.fillStyle='#a98abf';ctx.font='17px Arial';ctx.fillText('Resultado emitido pela plataforma de treinamento HIGH',700,800);
+ }
+}
+quizForm.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(attemptsUsed>=MAX_ATTEMPTS)return;
+ let score=0,missing=[];
+ questions.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(!a)missing.push(i+1);else if(+a.value===q[2])score++});
+ if(missing.length){resultBox.style.display='block';resultBox.className='result fail';resultBox.innerHTML=`<b>Faltam respostas</b><p>Responda às questões ${missing.join(', ')} antes de finalizar. Esta tentativa ainda não foi contabilizada.</p>`;resultBox.scrollIntoView({behavior:'smooth',block:'center'});return}
+ attemptsUsed++;localStorage.setItem(ATTEMPT_KEY,String(attemptsUsed));refreshAttempts();
+ const name=document.getElementById('policial').value.trim()||'Não informado';
+ const org=document.getElementById('org').value.trim()||'Não informada';
+ resultBox.style.display='block';
+ if(score>=8){
+  resultBox.className='result pass';resultBox.innerHTML=`<div class="subhead">APROVADO · ${score*10}%</div><h3>Você atingiu a pontuação mínima de 80%!</h3><p>Seu resultado está pronto. Abaixo, gere a imagem para enviar ao médico responsável pela validação.</p>`;
+  quizForm.classList.add('quiz-locked');document.getElementById('submit-quiz').disabled=true;
+  certificate.hidden=false;makeCertificate(name,org,score);
+  certificate.scrollIntoView({behavior:'smooth',block:'start'});
+ }else{
+  const left=MAX_ATTEMPTS-attemptsUsed;
+  resultBox.className='result fail';
+  resultBox.innerHTML=`<div class="subhead" style="color:#ff7b8e">NÃO APROVADO</div><h3>${score}/10 acertos · ${score*10}%</h3><p>Para concluir o curso, é necessário acertar pelo menos 8 das 10 questões (80%).</p><p><b>${left>0?`Você ainda tem ${left} tentativa(s). Revise o conteúdo e tente novamente.`:'Você utilizou as 3 tentativas. Procure a equipe responsável do Hospital HIGH para orientação.'}</b></p>`;
+  if(left===0){quizForm.classList.add('quiz-locked');document.getElementById('submit-quiz').disabled=true}
+  resultBox.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+});
+quizForm.addEventListener('reset',()=>{setTimeout(()=>{if(attemptsUsed<MAX_ATTEMPTS){resultBox.style.display='none'}},0)});
+document.getElementById('save-certificate').addEventListener('click',()=>{
+ const canvas=document.getElementById('certificate-canvas');
+ const link=document.createElement('a');link.download='HIGH-Resultado-Curso-APH.png';link.href=canvas.toDataURL('image/png');link.click();
+});
+refreshAttempts();
+const seen=new Set();const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){seen.add(e.target.dataset.topic);document.getElementById('count').textContent=seen.size+'/6';document.getElementById('bar').style.width=(seen.size/6*100)+'%'}}),{threshold:.45});document.querySelectorAll('[data-topic]').forEach(x=>io.observe(x));
+</script>
+</body></html>
